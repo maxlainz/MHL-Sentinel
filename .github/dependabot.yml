@@ -1,0 +1,35 @@
+# Política de actualizaciones (2026-12-03): todo a la última, a diario, con automerge si la CI pasa.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: daily
+    open-pull-requests-limit: 20
+    groups:
+      github-actions:
+        patterns: ["*"]
+  - package-ecosystem: uv
+    directories: ["**/*"]
+    schedule:
+      interval: daily
+    open-pull-requests-limit: 20
+    groups:
+      uv:
+        patterns: ["*"]
+  - package-ecosystem: docker
+    directories: ["**/*"]
+    schedule:
+      interval: daily
+    open-pull-requests-limit: 20
+    groups:
+      docker:
+        patterns: ["*"]
+  - package-ecosystem: docker-compose
+    directories: ["**/*"]
+    schedule:
+      interval: daily
+    open-pull-requests-limit: 20
+    groups:
+      docker-compose:
+        patterns: ["*"]

@@ -1,0 +1,38 @@
+# Política de actualizaciones (2026-12-03): fusiona los PRs de Dependabot
+# cuando el resto de checks del commit termina en verde. Si no hay CI, fusiona.
+name: dependabot-automerge
+on: pull_request
+
+permissions:
+  contents: write
+  pull-requests: write
+  checks: read
+
+jobs:
+  automerge:
+    name: automerge
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Esperar al resto de checks
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          sleep 60
+          for _ in $(seq 1 200); do
+            json=$(gh api "repos/$REPO/commits/$SHA/check-runs?per_page=100")
+            pending=$(echo "$json" | jq '[.check_runs[] | select(.name != "automerge") | select(.status != "completed")] | length')
+            failed=$(echo "$json" | jq '[.check_runs[] | select(.name != "automerge") | select(.status == "completed") | select(.conclusion as $c | ["success","skipped","neutral"] | index($c) | not)] | length')
+            if [ "$failed" -gt 0 ]; then echo "La CI falló: no se fusiona."; exit 1; fi
+            if [ "$pending" -eq 0 ]; then echo "Checks en verde."; exit 0; fi
+            sleep 30
+          done
+          echo "Timeout esperando la CI."; exit 1
+      - name: Fusionar
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+        run: gh pr merge --squash --delete-branch "$PR_URL"
