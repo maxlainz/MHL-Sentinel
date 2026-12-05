@@ -1,10 +1,13 @@
 # Política de actualizaciones (2026-12-03): todo a la última, a diario, con automerge si la CI pasa.
+# Espera de 7 días para versiones nuevas (decisión de Max 2026-12-05); la seguridad no espera.
 version: 2
 updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: daily
+    cooldown:
+      default-days: 7  # solo actualizaciones de versión; las de seguridad no esperan
     open-pull-requests-limit: 20
     groups:
       github-actions:
@@ -13,6 +16,8 @@ updates:
     directories: ["**/*"]
     schedule:
       interval: daily
+    cooldown:
+      default-days: 7  # solo actualizaciones de versión; las de seguridad no esperan
     open-pull-requests-limit: 20
     groups:
       uv:
@@ -21,6 +26,8 @@ updates:
     directories: ["**/*"]
     schedule:
       interval: daily
+    cooldown:
+      default-days: 7  # solo actualizaciones de versión; las de seguridad no esperan
     open-pull-requests-limit: 20
     groups:
       docker:
@@ -29,6 +36,8 @@ updates:
     directories: ["**/*"]
     schedule:
       interval: daily
+    cooldown:
+      default-days: 7  # solo actualizaciones de versión; las de seguridad no esperan
     open-pull-requests-limit: 20
     groups:
       docker-compose:
