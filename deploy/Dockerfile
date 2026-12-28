@@ -10,7 +10,7 @@ COPY src ./src
 # --no-editable: el paquete se copia a site-packages; la etapa final solo lleva .venv, no /app/src (H18)
 RUN --mount=type=cache,target=/root/.cache/uv uv sync --frozen --no-dev --no-editable
 
-FROM python:3.12-slim-bookworm
+FROM python:3.15-slim-bookworm
 LABEL org.opencontainers.image.source="https://github.com/maxlainz/MHL-Sentinel" \
       org.opencontainers.image.description="ASC MHL integrity sentinel for a NAS archive of finished projects" \
       org.opencontainers.image.licenses="MIT"
